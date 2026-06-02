@@ -1,0 +1,811 @@
+/* ─────────────────────────────────────────────────────────────
+   All selectors prefixed with cf- to avoid Webflow conflicts.
+───────────────────────────────────────────────────────────── */
+
+:root {
+  --cf-surface: #ffffff;
+  --cf-text: #1d2939;
+  --cf-muted: #52606d;
+  --cf-primary: #204184;
+  --cf-accent: #19476d;
+  --cf-border: #d4dce6;
+}
+
+/* ── Shell ── */
+.cf-app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--cf-text);
+  box-sizing: border-box;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cf-app-shell *,
+.cf-app-shell *::before,
+.cf-app-shell *::after {
+  box-sizing: border-box;
+}
+
+/* ── Filters panel ── */
+.cf-app-shell .cf-filters-panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--cf-surface);
+  flex-shrink: 0;
+}
+
+.cf-app-shell .cf-filters-row {
+  display: grid;
+  gap: 16px;
+}
+
+.cf-app-shell .cf-filters-row--top {
+  grid-template-columns: 2fr 1fr 1fr;
+  align-items: start;
+}
+
+.cf-app-shell .cf-filters-row--bottom {
+  grid-template-columns: 1fr;
+}
+
+.cf-app-shell .cf-filter-item {
+  display: grid;
+  gap: 8px;
+}
+
+.cf-app-shell .cf-filter-item--fullwidth {
+  grid-column: 1 / -1;
+}
+
+.cf-app-shell label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #211D1B;
+}
+
+.cf-app-shell input,
+.cf-app-shell select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--cf-border);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--cf-text);
+  font-size: 0.95rem;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cf-app-shell input::placeholder {
+  color: #8f9bb3;
+}
+
+.cf-app-shell select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--cf-muted) 50%),
+    linear-gradient(135deg, var(--cf-muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(1em + 2px), calc(100% - 11px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* ── Search wrapper with GPS button ── */
+.cf-app-shell .cf-search-input-wrapper {
+  display: flex;
+  align-items: stretch;
+  min-height: 42px;
+  border: 1px solid var(--cf-border);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cf-app-shell .cf-search-input-wrapper input {
+  flex: 1;
+  min-height: unset;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  padding: 0 12px 0 16px;
+}
+
+.cf-app-shell .cf-search-input-wrapper input:focus {
+  outline: none;
+}
+
+.cf-app-shell .cf-location-btn {
+  flex-shrink: 0;
+  width: 42px;
+  border: none;
+  border-left: 1px solid var(--cf-border);
+  border-radius: 0;
+  background: #fff;
+  color: var(--cf-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cf-app-shell .cf-location-btn:hover {
+  background: #f0f5ff;
+  color: var(--cf-primary);
+}
+
+.cf-app-shell .cf-location-btn.active {
+  background: #e5f0ff;
+  color: var(--cf-primary);
+}
+
+.cf-app-shell .cf-location-status-text {
+  font-size: 0.75rem;
+  color: var(--cf-muted);
+  min-height: 16px;
+  display: block;
+}
+
+.cf-app-shell .cf-location-status-text.error {
+  color: #c0392b;
+}
+
+/* ── Program filter ── */
+.cf-app-shell .cf-program-search-shell {
+  position: relative;
+  z-index: 1000000;
+  display: grid;
+  gap: 10px;
+  background: #fafbfc;
+  border: 1px solid var(--cf-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.cf-app-shell .cf-program-search-shell input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cf-text);
+  font-size: 1rem;
+  min-height: 36px;
+  padding: 0;
+}
+
+.cf-app-shell .cf-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cf-app-shell .cf-selected-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #e5eff8;
+  color: var(--cf-primary);
+  font-size: 0.85rem;
+}
+
+.cf-app-shell .cf-selected-tag button {
+  border: none;
+  background: transparent;
+  color: var(--cf-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cf-app-shell .cf-special-options {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 10px);
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--cf-border);
+  border-radius: 16px;
+  background: #fff;
+  display: none;
+  z-index: 2147483647;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+}
+
+.cf-app-shell .cf-special-option {
+  padding: 10px 16px;
+  cursor: pointer;
+  color: var(--cf-text);
+}
+
+.cf-app-shell .cf-special-option label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: inherit;
+  color: var(--cf-text);
+  font-weight: 400;
+}
+
+.cf-app-shell .cf-special-option input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: unset;
+  accent-color: var(--cf-accent);
+  border: none;
+  border-radius: 3px;
+  padding: 0;
+}
+
+.cf-app-shell .cf-special-option span {
+  display: inline-block;
+  line-height: 1.4;
+}
+
+.cf-app-shell .cf-special-option:hover {
+  background: #f1f5f9;
+}
+
+/* ── Buttons ── */
+.cf-app-shell .cf-clear-button,
+.cf-app-shell .cf-sort-button,
+.cf-app-shell .cf-btn-secondary,
+.cf-app-shell .cf-btn-primary {
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: inline-block;
+}
+
+.cf-app-shell .cf-clear-button {
+  background: transparent;
+  color: var(--cf-accent);
+  padding: 0 10px;
+  height: 36px;
+}
+
+.cf-app-shell .cf-sort-button {
+  background: transparent;
+  color: var(--cf-accent);
+  padding: 0 14px;
+  height: 40px;
+}
+
+.cf-app-shell .cf-sort-button.active {
+  background: rgba(15, 108, 185, 0.08);
+}
+
+.cf-app-shell .cf-filter-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cf-app-shell .cf-btn-primary {
+  background: var(--cf-primary);
+  color: #fff !important;
+  padding: 12px 18px;
+}
+
+.cf-app-shell .cf-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--cf-primary);
+  color: var(--cf-primary) !important;
+  padding: 12px 18px;
+}
+
+/* ── Content layout ── */
+.cf-app-shell .cf-content-panel {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cf-app-shell .cf-locations-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.cf-app-shell .cf-locations-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.cf-app-shell #cf-resultCount {
+  color: var(--cf-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.cf-app-shell .cf-locations-list {
+  display: grid;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  align-content: start;
+}
+
+/* ── Directions panel ── */
+.cf-app-shell .cf-directions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.cf-app-shell .cf-directions-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cf-app-shell .cf-directions-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--cf-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 0;
+  flex-shrink: 0;
+}
+
+.cf-app-shell .cf-directions-back-btn:hover { opacity: 0.75; }
+
+.cf-app-shell .cf-directions-dest-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cf-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cf-app-shell .cf-directions-from-section {
+  display: grid;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cf-app-shell .cf-directions-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cf-muted);
+  text-transform: uppercase;
+}
+
+.cf-app-shell .cf-directions-go-btn {
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  border: none;
+  font-size: 0.85rem;
+}
+
+.cf-app-shell .cf-directions-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #e5f0ff;
+  border-radius: 14px;
+}
+
+.cf-app-shell .cf-directions-distance {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cf-primary);
+}
+
+.cf-app-shell .cf-directions-duration {
+  font-size: 1rem;
+  color: var(--cf-muted);
+}
+
+.cf-app-shell .cf-directions-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.cf-app-shell .cf-direction-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+
+.cf-app-shell .cf-direction-step:hover { background: #f1f5f9; }
+
+.cf-app-shell .cf-step-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-app-shell .cf-step-icon svg {
+  display: block;
+}
+
+.cf-app-shell .cf-step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cf-app-shell .cf-step-instruction {
+  font-size: 0.88rem;
+  color: var(--cf-text);
+  line-height: 1.4;
+}
+
+.cf-app-shell .cf-step-distance {
+  font-size: 0.78rem;
+  color: var(--cf-muted);
+}
+
+.cf-app-shell .cf-directions-loading,
+.cf-app-shell .cf-directions-error {
+  padding: 16px;
+  text-align: center;
+  color: var(--cf-muted);
+  font-size: 0.9rem;
+}
+
+.cf-app-shell .cf-directions-error { color: #c0392b; }
+
+/* ── Location cards ── */
+.cf-app-shell .cf-location-card {
+  border-radius: 22px;
+  padding: 22px;
+  background: var(--cf-surface);
+  border: 1px solid var(--cf-border);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cf-app-shell .cf-location-card:hover {
+  background: #f8f9fa;
+  border-color: #0f4d8a;
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.12);
+}
+
+.cf-app-shell .cf-location-card.active {
+  background: #e5f0ff;
+  border: 2px solid #0f4d8a;
+  box-shadow: 0 18px 35px rgba(15, 73, 138, 0.15);
+}
+
+.cf-app-shell .cf-location-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cf-app-shell .cf-location-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.cf-app-shell .cf-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e5f0ff;
+  color: #0f4d8a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cf-app-shell .cf-location-address,
+.cf-app-shell .cf-location-phone {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0;
+  line-height: 1.5;
+  color: var(--cf-muted);
+  font-size: 0.9rem;
+}
+
+.cf-app-shell .cf-location-address svg,
+.cf-app-shell .cf-location-phone svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #204184;
+  stroke: #204184;
+}
+
+.cf-app-shell .cf-card-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* ── Map ── */
+.cf-app-shell .cf-map-panel {
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e5eff8;
+  border: 1px solid var(--cf-border);
+}
+
+.cf-app-shell .cf-map-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Lower Leaflet z-index so program dropdown appears above */
+.leaflet-control,
+.leaflet-top .leaflet-control-zoom,
+.leaflet-top .leaflet-control {
+  z-index: 1000 !important;
+}
+
+/* ── Loading & error states ── */
+.cf-app-shell .cf-loading-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--cf-muted);
+  font-size: 0.9rem;
+}
+
+.cf-app-shell .cf-loading-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cf-border);
+  border-top-color: var(--cf-primary);
+  border-radius: 50%;
+  animation: cf-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes cf-spin { to { transform: rotate(360deg); } }
+
+.cf-app-shell .cf-skeleton-card { pointer-events: none; }
+
+.cf-app-shell .cf-skeleton {
+  background: linear-gradient(90deg, #e8edf2 25%, #f4f6f9 50%, #e8edf2 75%);
+  background-size: 200% 100%;
+  animation: cf-shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+.cf-app-shell .cf-skeleton-title  { height: 16px; width: 70%; margin-bottom: 12px; }
+.cf-app-shell .cf-skeleton-line   { height: 12px; width: 90%; margin-bottom: 8px; }
+.cf-app-shell .cf-skeleton-line--short { width: 50%; }
+
+@keyframes cf-shimmer {
+  0%   { background-position:  200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.cf-app-shell .cf-error-state {
+  padding: 24px;
+  text-align: center;
+  color: var(--cf-muted);
+}
+
+.cf-app-shell .cf-error-detail {
+  font-size: 0.8rem;
+  color: #c0392b;
+  margin-bottom: 16px;
+  word-break: break-word;
+}
+
+/* ── Map tooltip ── */
+.leaflet-tooltip.cf-map-tooltip {
+  background: #1d2939;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Arrow for top-direction tooltip */
+.leaflet-tooltip-top.cf-map-tooltip::before {
+  border-top-color: #1d2939 !important;
+}
+
+/* ── Map popup ── */
+.cf-map-popup-wrapper .leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.16);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d4dce6;
+}
+
+.cf-map-popup-wrapper .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+  min-width: 260px;
+}
+
+.cf-map-popup-wrapper .leaflet-popup-close-button {
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  color: #52606d;
+  z-index: 1;
+}
+
+.cf-map-popup-wrapper .leaflet-popup-close-button:hover {
+  color: #1d2939;
+  background: transparent;
+}
+
+.cf-map-popup-wrapper .leaflet-popup-tip-container {
+  margin-top: -1px;
+}
+
+.cf-map-popup-wrapper .leaflet-popup-tip {
+  background: #fff;
+  box-shadow: none;
+}
+
+.cf-map-popup {
+  padding: 18px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cf-map-popup-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1d2939;
+  margin-bottom: 10px;
+  line-height: 1.3;
+  padding-right: 20px;
+
+}
+
+.cf-map-popup-address,
+.cf-map-popup-phone {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 0.82rem;
+  color: #52606d;
+  line-height: 1.4;
+}
+
+.cf-map-popup-address svg,
+.cf-map-popup-phone svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cf-map-popup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.cf-popup-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cf-popup-btn--primary {
+  background: #204184;
+  color: #fff !important;
+}
+
+.cf-popup-btn--primary:hover {
+  background: #1a3570;
+  color: #fff !important;
+}
+
+.cf-popup-btn--secondary {
+  background: transparent;
+  border: 1.5px solid #204184;
+  color: #204184 !important;
+}
+
+.cf-popup-btn--secondary:hover {
+  background: #f0f5ff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1120px) {
+  .cf-app-shell {
+    height: auto;
+    overflow: visible;
+  }
+  .cf-app-shell .cf-content-panel {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+  .cf-app-shell .cf-locations-list {
+    max-height: 480px;
+  }
+  .cf-app-shell .cf-map-panel {
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cf-app-shell .cf-filters-row--top {
+    grid-template-columns: 1fr;
+  }
+}

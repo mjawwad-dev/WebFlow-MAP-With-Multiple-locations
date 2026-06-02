@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <main class="cf-app-shell">
+    <section class="cf-filters-panel">
+      <div class="cf-filters-row cf-filters-row--top">
+        <div class="cf-filter-item">
+          <label for="cf-searchInput">SEARCH LOCATION</label>
+          <div class="cf-search-input-wrapper">
+            <input id="cf-searchInput" type="search" placeholder="Search by location, program, or college" />
+            <button id="cf-useLocationBtn" type="button" class="cf-location-btn" title="Use my GPS location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="2" x2="12" y2="6"/>
+                <line x1="12" y1="18" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="6" y2="12"/>
+                <line x1="18" y1="12" x2="22" y2="12"/>
+              </svg>
+            </button>
+          </div>
+          <span id="cf-locationStatus" class="cf-location-status-text"></span>
+        </div>
+        <div class="cf-filter-item">
+          <label for="cf-distanceSelect">DISTANCE</label>
+          <select id="cf-distanceSelect">
+            <option value="">Select Distance</option>
+            <option value="5">Within 5 miles</option>
+            <option value="15">Within 15 miles</option>
+            <option value="25">Within 25 miles</option>
+          </select>
+        </div>
+        <div class="cf-filter-item">
+          <label for="cf-citySelect">CITY</label>
+          <select id="cf-citySelect">
+            <option value="">All cities</option>
+          </select>
+        </div>
+      </div>
+      <div class="cf-filters-row cf-filters-row--bottom">
+        <div class="cf-filter-item cf-filter-item--fullwidth">
+          <div class="cf-filter-row-top">
+            <label for="cf-specialSearchInput">FILTER BY PROGRAM</label>
+            <button id="cf-clearFilters" type="button" class="cf-clear-button">CLEAR ALL</button>
+          </div>
+          <div class="cf-program-search-shell">
+            <div id="cf-selectedSpecialTags" class="cf-selected-tags"></div>
+            <input id="cf-specialSearchInput" type="search" placeholder="Search Programs" autocomplete="off" />
+            <ul id="cf-specialOptionsList" class="cf-special-options"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cf-content-panel">
+      <aside class="cf-locations-panel">
+        <!-- Normal view -->
+        <div id="cf-locationsHeader" class="cf-locations-header">
+          <span id="cf-resultCount">Number of Colleges: 0</span>
+          <button id="cf-sortByRank" class="cf-sort-button" type="button">Sort by Rank</button>
+        </div>
+        <div id="cf-locationsList" class="cf-locations-list"></div>
+
+        <!-- Directions panel -->
+        <div id="cf-directionsPanel" class="cf-directions-panel" style="display:none">
+          <div class="cf-directions-panel-header">
+            <button id="cf-closeDirectionsBtn" class="cf-directions-back-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <span id="cf-directionsDestName" class="cf-directions-dest-name"></span>
+          </div>
+          <div class="cf-directions-from-section">
+            <label class="cf-directions-label">FROM</label>
+            <div class="cf-search-input-wrapper">
+              <input id="cf-directionsFromInput" type="text" placeholder="Enter starting location…" />
+              <button id="cf-useGpsForDirections" class="cf-location-btn" title="Use my GPS location">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <line x1="12" y1="2" x2="12" y2="6"/>
+                  <line x1="12" y1="18" x2="12" y2="22"/>
+                  <line x1="2" y1="12" x2="6" y2="12"/>
+                  <line x1="18" y1="12" x2="22" y2="12"/>
+                </svg>
+              </button>
+            </div>
+            <button id="cf-getDirectionsBtn" class="cf-btn-primary cf-directions-go-btn">Get Directions</button>
+          </div>
+          <div id="cf-directionsInfo" class="cf-directions-info"></div>
+          <div id="cf-directionsSteps" class="cf-directions-steps"></div>
+        </div>
+      </aside>
+
+      <section class="cf-map-panel">
+        <div id="cf-map" class="cf-map-container"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
